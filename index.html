@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khushdeep Dhiman — Data Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --accent: #1D9E75;
+    --accent-light: #E1F5EE;
+    --accent-mid: #0F6E56;
+    --dark: #0e1a15;
+    --text: #1a2e26;
+    --muted: #5a7a6e;
+    --border: rgba(29,158,117,0.18);
+    --card-bg: #f7fbf9;
+    --white: #ffffff;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f4f9f6;
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 3rem;
+    background: rgba(244,249,246,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: 'DM Serif Display', serif; font-size: 1.1rem; color: var(--accent-mid); letter-spacing: -0.02em; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-size: 0.85rem; font-weight: 500; color: var(--muted); text-decoration: none; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 3rem 4rem;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -40%; right: -20%;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #9FE1CB 0%, transparent 70%);
+    opacity: 0.25;
+    pointer-events: none;
+  }
+  .hero-text { position: relative; z-index: 1; }
+  .hero-tag {
+    display: inline-block;
+    background: var(--accent-light);
+    color: var(--accent-mid);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.9rem;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+  .hero-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--dark);
+    margin-bottom: 1rem;
+  }
+  .hero-name em { color: var(--accent); font-style: italic; }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 420px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+    padding: 0.75rem 1.8rem;
+    border-radius: 100px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-flex; align-items: center; gap: 0.4rem;
+  }
+  .btn-primary:hover { background: var(--accent-mid); transform: translateY(-1px); }
+  .btn-outline {
+    border: 1.5px solid var(--accent);
+    color: var(--accent);
+    padding: 0.75rem 1.8rem;
+    border-radius: 100px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { background: var(--accent-light); }
+
+  .hero-visual {
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .stat-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.2rem 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+    animation: floatIn 0.6s ease both;
+  }
+  .stat-card:nth-child(2) { animation-delay: 0.1s; margin-left: 2rem; }
+  .stat-card:nth-child(3) { animation-delay: 0.2s; }
+  .stat-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: var(--accent-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; flex-shrink: 0;
+  }
+  .stat-num { font-family: 'DM Serif Display', serif; font-size: 1.6rem; color: var(--dark); line-height: 1; }
+  .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+
+  @keyframes floatIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTIONS */
+  section { padding: 5rem 3rem; }
+  .section-tag {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    color: var(--dark); line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 3rem;
+  }
+  .section-title span { color: var(--accent); font-style: italic; }
+
+  /* EXPERIENCE */
+  .exp-grid { display: flex; flex-direction: column; gap: 2rem; }
+  .exp-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .exp-card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(29,158,117,0.1); }
+  .exp-card::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 4px; background: var(--accent);
+    border-radius: 4px 0 0 4px;
+  }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem; }
+  .exp-role { font-family: 'DM Serif Display', serif; font-size: 1.3rem; color: var(--dark); }
+  .exp-date { font-size: 0.78rem; color: var(--muted); background: var(--accent-light); padding: 0.25rem 0.7rem; border-radius: 100px; font-weight: 500; white-space: nowrap; }
+  .exp-company { font-size: 0.9rem; color: var(--accent-mid); font-weight: 500; margin-bottom: 1rem; }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .exp-bullets li { font-size: 0.88rem; color: #3a5a4e; padding-left: 1.2rem; position: relative; line-height: 1.6; }
+  .exp-bullets li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 0.8rem; }
+
+  /* SKILLS */
+  .skills-section { background: var(--dark); }
+  .skills-section .section-tag { color: #5DCAA5; }
+  .skills-section .section-title { color: white; }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+  .skill-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 1.5rem;
+    transition: background 0.2s;
+  }
+  .skill-card:hover { background: rgba(29,158,117,0.15); border-color: rgba(29,158,117,0.4); }
+  .skill-cat { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #5DCAA5; margin-bottom: 0.75rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .skill-tag { font-size: 0.82rem; color: #c8ede4; background: rgba(255,255,255,0.08); padding: 0.25rem 0.7rem; border-radius: 100px; }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  .proj-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex; flex-direction: column; gap: 0.75rem;
+  }
+  .proj-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(29,158,117,0.12); }
+  .proj-num { font-family: 'DM Serif Display', serif; font-size: 2.5rem; color: var(--accent-light); line-height: 1; }
+  .proj-title { font-family: 'DM Serif Display', serif; font-size: 1.25rem; color: var(--dark); }
+  .proj-tools { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.25rem 0; }
+  .proj-tool { font-size: 0.75rem; background: var(--accent-light); color: var(--accent-mid); padding: 0.2rem 0.6rem; border-radius: 100px; font-weight: 500; }
+  .proj-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.65; flex: 1; }
+  .proj-link { font-size: 0.82rem; color: var(--accent); font-weight: 500; text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem; margin-top: auto; }
+  .proj-link:hover { color: var(--accent-mid); }
+
+  /* EDUCATION & CERTS */
+  .edu-certs { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .edu-card, .cert-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem;
+  }
+  .edu-degree { font-family: 'DM Serif Display', serif; font-size: 1.2rem; color: var(--dark); margin-bottom: 0.25rem; }
+  .edu-school { font-size: 0.88rem; color: var(--accent-mid); font-weight: 500; margin-bottom: 0.5rem; }
+  .edu-meta { font-size: 0.8rem; color: var(--muted); }
+  .edu-cgpa { display: inline-block; margin-top: 0.75rem; background: var(--accent-light); color: var(--accent-mid); font-size: 0.82rem; font-weight: 600; padding: 0.25rem 0.8rem; border-radius: 100px; }
+  .cert-list { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+  .cert-list li { display: flex; align-items: center; gap: 0.75rem; font-size: 0.87rem; color: var(--text); }
+  .cert-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+  /* CONTACT */
+  .contact-section { background: var(--accent); color: white; text-align: center; }
+  .contact-section .section-title { color: white; }
+  .contact-section .section-tag { color: rgba(255,255,255,0.7); }
+  .contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.5rem; margin-top: 2rem; }
+  .contact-link {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    color: white; text-decoration: none;
+    background: rgba(255,255,255,0.15);
+    padding: 0.75rem 1.5rem; border-radius: 100px;
+    font-size: 0.88rem; font-weight: 500;
+    border: 1px solid rgba(255,255,255,0.3);
+    transition: background 0.2s;
+  }
+  .contact-link:hover { background: rgba(255,255,255,0.25); }
+
+  /* FOOTER */
+  footer { background: var(--dark); color: rgba(255,255,255,0.4); text-align: center; padding: 1.5rem; font-size: 0.8rem; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; gap: 2.5rem; }
+    .hero::before { display: none; }
+    section { padding: 3.5rem 1.5rem; }
+    .edu-certs { grid-template-columns: 1fr; }
+    .stat-card:nth-child(2) { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">Khushdeep Dhiman</span>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <span class="hero-tag">Open to Work · Data Analyst</span>
+    <h1 class="hero-name">Turning raw data<br>into <em>real decisions</em></h1>
+    <p class="hero-sub">Data Analyst with hands-on experience in SQL, Excel, Power BI & Tableau — across energy, petroleum, and EV infrastructure sectors.</p>
+    <div class="hero-actions">
+      <a href="mailto:khushdeepdhiman2002@gmail.com" class="btn-primary">✉ Get in touch</a>
+      <a href="https://linkedin.com/in/khushdeep-dhiman" target="_blank" class="btn-outline">LinkedIn ↗</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="stat-card">
+      <div class="stat-icon">📊</div>
+      <div>
+        <div class="stat-num">1,500+</div>
+        <div class="stat-label">Rows consolidated into unified master reports</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🔋</div>
+      <div>
+        <div class="stat-num">4 Major</div>
+        <div class="stat-label">EV clients — BP, EVgo, Shell, Electrify America</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🏆</div>
+      <div>
+        <div class="stat-num">8.33 CGPA</div>
+        <div class="stat-label">B.Tech CSE · Chandigarh Engineering College</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" style="background: white;">
+  <div class="section-tag">Experience</div>
+  <h2 class="section-title">Where I've made an <span>impact</span></h2>
+  <div class="exp-grid">
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div class="exp-role">Engineering Assistant</div>
+        <span class="exp-date">Aug 2025 – Present</span>
+      </div>
+      <div class="exp-company">Pearce Services</div>
+      <ul class="exp-bullets">
+        <li>Monitor operational dashboards for major EV infrastructure clients — BP, EVgo, Shell, and Electrify America — tracking site-level status nationwide</li>
+        <li>Analyze site-level data to identify anomalies and escalate issues to state heads with documented resolution plans</li>
+        <li>Review and validate scope-of-work documentation from field technicians, ensuring data completeness before client delivery</li>
+        <li>Maintain client-ready documentation across multiple simultaneous accounts in compliance with project standards</li>
+      </ul>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div class="exp-role">Graduate Apprenticeship Trainee — Data & Reporting</div>
+        <span class="exp-date">Apr 2025 – Jul 2025</span>
+      </div>
+      <div class="exp-company">Hindustan Petroleum Corporation Ltd. (HPCL) · North Frontier Zone</div>
+      <ul class="exp-bullets">
+        <li>Managed 3 operational datasets (monthly sales, ethanol blending, security manpower) across 7 locations: Bathinda, Jalandhar, Leh, Jammu, Nalagarh, Sangrur, and Srinagar</li>
+        <li>Consolidated ~1,500 rows of multi-location data into unified master reports for management to track trends across geographies</li>
+        <li>Built Pivot Table-driven reports with VLOOKUP cross-referencing to highlight performance variations and ethanol blending compliance outliers</li>
+        <li>Delivered consistent daily reporting with zero data loss across a 4-month high-accountability engagement</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-section" id="skills">
+  <div class="section-tag">Skills</div>
+  <h2 class="section-title">Tools & <span style="color:#5DCAA5;">capabilities</span></h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-cat">Analytics</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Data Analysis</span>
+        <span class="skill-tag">Statistical Analysis</span>
+        <span class="skill-tag">KPI Monitoring</span>
+        <span class="skill-tag">Business Reporting</span>
+        <span class="skill-tag">Data Validation</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Tools</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Microsoft Excel (Advanced)</span>
+        <span class="skill-tag">Power BI</span>
+        <span class="skill-tag">Tableau</span>
+        <span class="skill-tag">SAP Reporting</span>
+        <span class="skill-tag">MS Office Suite</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Programming</div>
+      <div class="skill-tags">
+        <span class="skill-tag">SQL (Proficient)</span>
+        <span class="skill-tag">Python (Foundational)</span>
+        <span class="skill-tag">Pivot Tables</span>
+        <span class="skill-tag">VLOOKUP / XLOOKUP</span>
+        <span class="skill-tag">Window Functions</span>
+        <span class="skill-tag">CTEs</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Soft Skills</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Stakeholder Communication</span>
+        <span class="skill-tag">Cross-functional Collaboration</span>
+        <span class="skill-tag">Client Reporting</span>
+        <span class="skill-tag">Problem Solving</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" style="background: #f4f9f6;">
+  <div class="section-tag">Projects</div>
+  <h2 class="section-title">Work I'm <span>proud of</span></h2>
+  <div class="projects-grid">
+
+    <div class="proj-card">
+      <div class="proj-num">01</div>
+      <div class="proj-title">FNP Sales Pulse Dashboard</div>
+      <div class="proj-tools">
+        <span class="proj-tool">Excel</span>
+        <span class="proj-tool">Pivot Tables</span>
+        <span class="proj-tool">Pivot Charts</span>
+        <span class="proj-tool">Slicers</span>
+        <span class="proj-tool">KPI Cards</span>
+      </div>
+      <p class="proj-desc">Built an end-to-end interactive sales analytics dashboard for FNP (Ferns N Petals) analyzing total orders, revenue, average customer spend, and order-to-delivery time. Slicer-driven interactivity enabled stakeholders to filter by occasion, product category, and city — enabling self-service analysis without technical expertise.</p>
+      <a href="https://github.com/khushdeep-11" target="_blank" class="proj-link">View on GitHub ↗</a>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-num">02</div>
+      <div class="proj-title">Pizza Corner Annual Sales Analysis</div>
+      <div class="proj-tools">
+        <span class="proj-tool">SQL</span>
+        <span class="proj-tool">Joins</span>
+        <span class="proj-tool">Aggregations</span>
+        <span class="proj-tool">Window Functions</span>
+        <span class="proj-tool">CTEs</span>
+      </div>
+      <p class="proj-desc">Conducted end-to-end SQL analysis on multi-table sales data examining pizza category performance, size-wise ordering patterns, and top-selling items. Applied window functions to rank best-sellers and identify top revenue contributors for menu optimization and inventory planning.</p>
+      <a href="https://github.com/khushdeep-11" target="_blank" class="proj-link">View on GitHub ↗</a>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-num">03</div>
+      <div class="proj-title">UIDAI Data Hackathon 2026</div>
+      <div class="proj-tools">
+        <span class="proj-tool">SQL</span>
+        <span class="proj-tool">Excel</span>
+        <span class="proj-tool">Demographic Segmentation</span>
+        <span class="proj-tool">Cross-dataset Analysis</span>
+      </div>
+      <p class="proj-desc">Analyzed Aadhaar enrolment, biometric update, and demographic datasets to surface identity usage patterns across age groups, time periods, and geographic regions. Identified update backlogs and regional gaps to support inclusive governance planning and policy intervention decisions.</p>
+      <a href="https://github.com/khushdeep-11" target="_blank" class="proj-link">View on GitHub ↗</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION & CERTS -->
+<section style="background: white;">
+  <div class="section-tag">Education & Certifications</div>
+  <h2 class="section-title">Building a strong <span>foundation</span></h2>
+  <div class="edu-certs">
+    <div>
+      <div class="edu-card" style="margin-bottom: 1rem;">
+        <div class="edu-degree">B.Tech — Computer Science Engineering</div>
+        <div class="edu-school">Chandigarh Engineering College · 2020–2024</div>
+        <div class="edu-meta">Coursework: DBMS, Data Structures, Software Engineering, SQL, Python</div>
+        <span class="edu-cgpa">CGPA: 8.33 / 10</span>
+      </div>
+      <div class="edu-card">
+        <div class="edu-degree">Senior Secondary (12th) — Non-Medical</div>
+        <div class="edu-school">Shivalik Public School · 2016–2020</div>
+        <span class="edu-cgpa">Score: 95.6%</span>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div style="font-family:'DM Serif Display',serif; font-size:1.2rem; color:var(--dark); margin-bottom:1.25rem;">Certifications</div>
+      <ul class="cert-list">
+        <li><span class="cert-dot"></span> Deloitte Data Analytics Certificate — Deloitte (via Forage)</li>
+        <li><span class="cert-dot"></span> Introduction to SQL</li>
+        <li><span class="cert-dot"></span> Introduction to Microsoft Excel</li>
+      </ul>
+      <div style="margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--border);">
+        <div style="font-size:0.78rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent); margin-bottom:0.75rem;">Open to roles in</div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
+          <span class="proj-tool">Data Analyst</span>
+          <span class="proj-tool">Business Analyst</span>
+          <span class="proj-tool">Data Science</span>
+          <span class="proj-tool">Energy Sector</span>
+          <span class="proj-tool">FMCG</span>
+          <span class="proj-tool">Fintech</span>
+          <span class="proj-tool">Consulting</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-tag">Contact</div>
+  <h2 class="section-title" style="margin-bottom:0.5rem;">Let's work together</h2>
+  <p style="color:rgba(255,255,255,0.8); max-width:400px; margin:0 auto 1rem; font-size:0.95rem;">Based in Chandigarh, India — open to remote and in-person opportunities.</p>
+  <div class="contact-links">
+    <a href="mailto:khushdeepdhiman2002@gmail.com" class="contact-link">✉ khushdeepdhiman2002@gmail.com</a>
+    <a href="tel:+919814512279" class="contact-link">📞 +91 98145 12279</a>
+    <a href="https://linkedin.com/in/khushdeep-dhiman" target="_blank" class="contact-link">in LinkedIn ↗</a>
+    <a href="https://github.com/khushdeep-11" target="_blank" class="contact-link">⌥ GitHub ↗</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Khushdeep Dhiman · Chandigarh, India</p>
+</footer>
+
+</body>
+</html>
